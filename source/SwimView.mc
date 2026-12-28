@@ -32,6 +32,7 @@ class SwimView extends WatchUi.View {
 
         Predictor.reset();
         Predictor.configure(4.0);
+        HrAlerter.configure(150, 5);
         _lastLength = 0;
         _lapStartElapsed = 0.0;
         _lapInitialized = false;
@@ -77,6 +78,9 @@ class SwimView extends WatchUi.View {
     public function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
         _metrics.update();
+        if (HrAlerter.update(_metrics.getHeartRate())) {
+            vibrateHr();
+        }
         updatePredictor();
 
         var width = dc.getWidth();
@@ -141,6 +145,19 @@ class SwimView extends WatchUi.View {
         if (Toybox has :Attention) {
             if (Attention has :vibrate) {
                 var profiles = [new Attention.VibeProfile(60, 200)] as Array<Attention.VibeProfile>;
+                Attention.vibrate(profiles);
+            }
+        }
+    }
+
+    private function vibrateHr() as Void {
+        if (Toybox has :Attention) {
+            if (Attention has :vibrate) {
+                var profiles = [
+                    new Attention.VibeProfile(70, 150),
+                    new Attention.VibeProfile(0, 100),
+                    new Attention.VibeProfile(70, 150)
+                ] as Array<Attention.VibeProfile>;
                 Attention.vibrate(profiles);
             }
         }
