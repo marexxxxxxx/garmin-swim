@@ -1,5 +1,6 @@
 import Toybox.Activity;
 import Toybox.ActivityRecording;
+import Toybox.Attention;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Timer;
@@ -12,16 +13,28 @@ class SwimView extends WatchUi.View {
     private var _metrics as SwimMetrics;
     private var _session as ActivityRecording.Session or Null;
     private var _timer as Timer.Timer;
+    private var _lastLength as Number;
+    private var _lapStartElapsed as Float;
+    private var _lapInitialized as Boolean;
 
     public function initialize() {
         View.initialize();
         _metrics = new SwimMetrics(POOL_LENGTH_METERS, null, null);
         _session = null;
         _timer = new Timer.Timer();
+        _lastLength = 0;
+        _lapStartElapsed = 0.0;
+        _lapInitialized = false;
     }
 
     public function onShow() as Void {
         _timer.start(method(:onTimer), 1000, true);
+
+        Predictor.reset();
+        Predictor.configure(4.0);
+        _lastLength = 0;
+        _lapStartElapsed = 0.0;
+        _lapInitialized = false;
 
         if (Toybox has :ActivityRecording) {
             var isRecording = false;
@@ -64,6 +77,7 @@ class SwimView extends WatchUi.View {
     public function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
         _metrics.update();
+        updatePredictor();
 
         var width = dc.getWidth();
         var height = dc.getHeight();
@@ -92,6 +106,44 @@ class SwimView extends WatchUi.View {
         dc.drawText(centerX, (height * 80) / 100, Graphics.FONT_LARGE, formatHeartRate(), center);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, (height * 94) / 100, Graphics.FONT_SMALL, "PULS", center);
+    }
+
+    private function updatePredictor() as Void {
+        var currentLength = _metrics.getCurrentLength();
+        var elapsed = _metrics.getElapsedSeconds();
+
+        if (!_lapInitialized) {
+            _lastLength = currentLength;
+            _lapStartElapsed = elapsed;
+            _lapInitialized = true;
+        } else if (currentLength > _lastLength) {
+            var delta = currentLength - _lastLength;
+            var lapDuration = (elapsed - _lapStartElapsed) / delta.toFloat();
+            if (lapDuration > 0.0) {
+                for (var i = 0; i < delta; i++) {
+                    Predictor.recordLength(lapDuration);
+                }
+            }
+            _lapStartElapsed = elapsed;
+            _lastLength = currentLength;
+        }
+
+        var currentLapElapsed = elapsed - _lapStartElapsed;
+        if (currentLapElapsed < 0.0) {
+            currentLapElapsed = 0.0;
+        }
+        if (Predictor.shouldBuzz(currentLapElapsed)) {
+            vibrate();
+        }
+    }
+
+    private function vibrate() as Void {
+        if (Toybox has :Attention) {
+            if (Attention has :vibrate) {
+                var profiles = [new Attention.VibeProfile(60, 200)] as Array<Attention.VibeProfile>;
+                Attention.vibrate(profiles);
+            }
+        }
     }
 
     private function formatTime(totalSeconds as Float) as String {
