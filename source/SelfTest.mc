@@ -176,3 +176,122 @@ function testPredictorResetClearsHistoryAndRestoresDefaultLead(logger as Test.Lo
     ok = testExpect(logger, Predictor.shouldBuzz(26.0) == true, "reset clears buzzed flag") && ok;
     return ok;
 }
+
+(:test)
+function testHrAlerterNullDoesNotCrashOrChangeState(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+
+    var ok = testExpect(logger, HrAlerter.update(null) == false, "null right after configure must be false");
+    ok = testExpect(logger, HrAlerter.update(null) == false, "repeated null must stay false") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "null must not disarm: 151 after nulls must fire") && ok;
+    ok = testExpect(logger, HrAlerter.update(null) == false, "null after fire must be false") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterPlanCrossingSequence(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+
+    var ok = testExpect(logger, HrAlerter.update(140) == false, "140 below threshold must be false");
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 must fire once") && ok;
+    ok = testExpect(logger, HrAlerter.update(160) == false, "160 while disarmed must be false (no continuous buzz)") && ok;
+    ok = testExpect(logger, HrAlerter.update(155) == false, "155 while disarmed must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(150) == false, "150 while disarmed must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(145) == false, "145 must not re-arm and must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(144) == false, "144 re-arms silently (false)") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after re-arm must fire again") && ok;
+    ok = testExpect(logger, HrAlerter.update(152) == false, "152 immediately after firing must be false") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterAtThresholdDoesNotFire(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+
+    var ok = testExpect(logger, HrAlerter.update(150) == false, "150 exactly at threshold while armed must be false");
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 just above threshold must fire") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterReArmsOnlyStrictlyBelowThresholdMinusHysteresis(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+    var ok = testExpect(logger, HrAlerter.update(151) == true, "precondition: 151 fires");
+
+    ok = testExpect(logger, HrAlerter.update(145) == false, "145 equal to threshold - hysteresis must not re-arm") && ok;
+    ok = testExpect(logger, HrAlerter.update(150) == false, "after 145 (still disarmed) 150 must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == false, "151 after 145 must not fire again") && ok;
+
+    ok = testExpect(logger, HrAlerter.update(144) == false, "144 strictly below must re-arm silently") && ok;
+    ok = testExpect(logger, HrAlerter.update(150) == false, "150 after re-arm must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after re-arm must fire") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterCustomHysteresisBoundary(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 10);
+
+    var ok = testExpect(logger, HrAlerter.update(151) == true, "151 fires with hysteresis 10");
+    ok = testExpect(logger, HrAlerter.update(141) == false, "141 not below 140 must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(140) == false, "140 equal to threshold - hysteresis must not re-arm") && ok;
+    ok = testExpect(logger, HrAlerter.update(139) == false, "139 strictly below must re-arm silently") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after re-arm with hysteresis 10 fires again") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterNullBetweenFireAndReArm(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+    var ok = testExpect(logger, HrAlerter.update(151) == true, "151 fires");
+
+    ok = testExpect(logger, HrAlerter.update(null) == false, "null after fire must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(160) == false, "160 after null while disarmed must stay false") && ok;
+    ok = testExpect(logger, HrAlerter.update(null) == false, "null while disarmed must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(144) == false, "144 re-arms silently") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after nulls and re-arm fires") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterStartsArmedAboveThreshold(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+
+    var ok = testExpect(logger, HrAlerter.update(160) == true, "160 as first reading must fire (starts armed)");
+    ok = testExpect(logger, HrAlerter.update(161) == false, "161 right after must be false") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterConfigureReArms(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 5);
+    var ok = testExpect(logger, HrAlerter.update(151) == true, "precondition: 151 fires once");
+    ok = testExpect(logger, HrAlerter.update(155) == false, "precondition: 155 while disarmed is false") && ok;
+
+    HrAlerter.configure(150, 5);
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after configure must fire again") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterZeroHysteresis(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, 0);
+
+    var ok = testExpect(logger, HrAlerter.update(151) == true, "151 fires with zero hysteresis");
+    ok = testExpect(logger, HrAlerter.update(151) == false, "second 151 must be false") && ok;
+    ok = testExpect(logger, HrAlerter.update(150) == false, "150 does not re-arm (150 < 150 is false)") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == false, "151 after 150 must not fire (still disarmed)") && ok;
+    ok = testExpect(logger, HrAlerter.update(149) == false, "149 strictly below 150 re-arms silently") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after re-arm fires") && ok;
+    return ok;
+}
+
+(:test)
+function testHrAlerterNegativeHysteresisClampsToZero(logger as Test.Logger) as Boolean {
+    HrAlerter.configure(150, -5);
+
+    var ok = testExpect(logger, HrAlerter.update(151) == true, "151 fires with negative hysteresis");
+    ok = testExpect(logger, HrAlerter.update(149) == false, "149 re-arms when negative hysteresis clamps to 0") && ok;
+    ok = testExpect(logger, HrAlerter.update(151) == true, "151 after re-arm fires") && ok;
+    return ok;
+}
