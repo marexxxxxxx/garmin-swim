@@ -9,6 +9,11 @@ class SwimApp extends Application.AppBase {
     }
 
     public function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new $.SwimView(), new $.SwimDelegate()];
+        var setupView = new $.SwimSetupView();
+        return [setupView, new $.SwimSetupDelegate(setupView)];
+    }
+
+    public function onSettingsChanged() as Void {
+        WatchUi.requestUpdate();
     }
 }

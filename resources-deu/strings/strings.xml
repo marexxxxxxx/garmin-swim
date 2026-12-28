@@ -1,4 +1,40 @@
 <resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="AppName">Schwimm-App</string>
     <string id="ActivityName">Schwimmen</string>
+
+    <string id="PoolLengthTitle">Beckenlänge</string>
+    <string id="PoolLengthPrompt">Beckenlänge in Metern</string>
+    <string id="TargetDistanceTitle">Ziel-Strecke</string>
+    <string id="TargetDistancePrompt">Ziel-Strecke in Metern (0 = aus)</string>
+    <string id="TargetTimeTitle">Ziel-Zeit</string>
+    <string id="TargetTimePrompt">Ziel-Zeit in Minuten (0 = aus)</string>
+    <string id="HrThresholdTitle">Puls-Schwelle</string>
+    <string id="HrThresholdPrompt">Puls-Schwelle in bpm</string>
+    <string id="HrHysteresisTitle">Puls-Hysterese</string>
+    <string id="HrHysteresisPrompt">Hysterese in bpm</string>
+    <string id="LeadSecondsTitle">Vorlauf</string>
+    <string id="LeadSecondsPrompt">Vorlauf vor dem Anschlag in Sekunden</string>
+    <string id="VibrationPatternTitle">Vibrationsmuster</string>
+    <string id="VibrationPatternPrompt">Vibrationsmuster für die Vorhersage-Warnung</string>
+
+    <string id="Pool25">25 m</string>
+    <string id="Pool50">50 m</string>
+    <string id="VibeShort">Kurz</string>
+    <string id="VibeDouble">Doppelt</string>
+    <string id="VibeLong">Lang</string>
+
+    <string id="SetupStart">START</string>
+    <string id="SetupTopStart">oben: Start</string>
+    <string id="SetupBottomSettings">unten: Einstellungen</string>
+    <string id="SetupTopChange">oben: ändern</string>
+    <string id="SetupBottomNext">unten: weiter</string>
+    <string id="SettingPageLabel">Einstellung</string>
+    <string id="SettingPool">Beckenlänge</string>
+    <string id="SettingTargetDistance">Ziel-Strecke</string>
+    <string id="SettingTargetTime">Ziel-Zeit</string>
+    <string id="SettingHrThreshold">Puls-Schwelle</string>
+    <string id="SettingHrHysteresis">Hysterese</string>
+    <string id="SettingLead">Vorlauf</string>
+    <string id="SettingVibration">Vibrationsmuster</string>
+    <string id="Off">aus</string>
 </resources>

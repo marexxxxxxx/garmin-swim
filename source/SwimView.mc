@@ -8,34 +8,31 @@ import Toybox.WatchUi;
 
 class SwimView extends WatchUi.View {
 
-    private static const POOL_LENGTH_METERS = 25.0;
+    private static const DEFAULT_POOL_LENGTH_METERS = 25.0;
 
+    private var _poolLength as Float;
     private var _metrics as SwimMetrics;
     private var _session as ActivityRecording.Session or Null;
     private var _timer as Timer.Timer;
     private var _lastLength as Number;
     private var _lapStartElapsed as Float;
     private var _lapInitialized as Boolean;
+    private var _vibrationPattern as Number;
 
     public function initialize() {
         View.initialize();
-        _metrics = new SwimMetrics(POOL_LENGTH_METERS, null, null);
+        _poolLength = DEFAULT_POOL_LENGTH_METERS;
+        _metrics = new SwimMetrics(_poolLength, null, null);
         _session = null;
         _timer = new Timer.Timer();
         _lastLength = 0;
         _lapStartElapsed = 0.0;
         _lapInitialized = false;
+        _vibrationPattern = 0;
     }
 
     public function onShow() as Void {
         _timer.start(method(:onTimer), 1000, true);
-
-        Predictor.reset();
-        Predictor.configure(4.0);
-        HrAlerter.configure(150, 5);
-        _lastLength = 0;
-        _lapStartElapsed = 0.0;
-        _lapInitialized = false;
 
         if (Toybox has :ActivityRecording) {
             var isRecording = false;
@@ -43,12 +40,22 @@ class SwimView extends WatchUi.View {
                 isRecording = _session.isRecording();
             }
             if (!isRecording) {
+                _poolLength = SwimSettings.getPoolLength();
+                _metrics = new SwimMetrics(_poolLength, SwimSettings.getTargetDistanceMeters(), SwimSettings.getTargetTimeSeconds());
+                Predictor.reset();
+                Predictor.configure(SwimSettings.getLeadSeconds());
+                HrAlerter.configure(SwimSettings.getHrThreshold(), SwimSettings.getHrHysteresis());
+                _vibrationPattern = SwimSettings.getVibrationPattern();
+                _lastLength = 0;
+                _lapStartElapsed = 0.0;
+                _lapInitialized = false;
+
                 var sessionName = WatchUi.loadResource(Rez.Strings.ActivityName) as String;
                 _session = ActivityRecording.createSession({
                     :name => sessionName,
                     :sport => Activity.SPORT_SWIMMING,
                     :subSport => Activity.SUB_SPORT_LAP_SWIMMING,
-                    :poolLength => POOL_LENGTH_METERS
+                    :poolLength => _poolLength
                 });
                 if (_session != null) {
                     _session.start();
@@ -141,26 +148,37 @@ class SwimView extends WatchUi.View {
         }
     }
 
-    private function vibrate() as Void {
+    private function sendVibration(profiles as Array<Attention.VibeProfile>) as Void {
         if (Toybox has :Attention) {
             if (Attention has :vibrate) {
-                var profiles = [new Attention.VibeProfile(60, 200)] as Array<Attention.VibeProfile>;
                 Attention.vibrate(profiles);
             }
         }
     }
 
-    private function vibrateHr() as Void {
-        if (Toybox has :Attention) {
-            if (Attention has :vibrate) {
-                var profiles = [
-                    new Attention.VibeProfile(70, 150),
-                    new Attention.VibeProfile(0, 100),
-                    new Attention.VibeProfile(70, 150)
-                ] as Array<Attention.VibeProfile>;
-                Attention.vibrate(profiles);
-            }
+    private function vibrate() as Void {
+        var profiles = [new Attention.VibeProfile(60, 200)] as Array<Attention.VibeProfile>;
+        if (_vibrationPattern == 1) {
+            profiles = [
+                new Attention.VibeProfile(60, 150),
+                new Attention.VibeProfile(0, 100),
+                new Attention.VibeProfile(60, 150)
+            ] as Array<Attention.VibeProfile>;
+        } else if (_vibrationPattern == 2) {
+            profiles = [new Attention.VibeProfile(60, 500)] as Array<Attention.VibeProfile>;
         }
+        sendVibration(profiles);
+    }
+
+    private function vibrateHr() as Void {
+        var profiles = [
+            new Attention.VibeProfile(70, 150),
+            new Attention.VibeProfile(0, 100),
+            new Attention.VibeProfile(70, 150),
+            new Attention.VibeProfile(0, 100),
+            new Attention.VibeProfile(70, 150)
+        ] as Array<Attention.VibeProfile>;
+        sendVibration(profiles);
     }
 
     private function formatTime(totalSeconds as Float) as String {
