@@ -11,7 +11,9 @@ Während des Trainings zeigt sie die aktuelle **Bahn**, die **verstrichene Zeit*
 - Vorhersage-Vibration vor dem Anschlag (lernende Bahnzeit, konfigurierbarer Vorlauf)
 - Puls-Alarm mit Hysterese gegen Dauer-Vibrieren
 - Verschiedene Vibrationsmuster für die Vorhersage (kurz, doppelt, lang), Puls-Alarm mit eigenem Muster
-- Einstellungen vor dem Schwimmen wählbar: direkt in der App über die 2 Tasten **und** in Garmin Connect
+- Einstellungen vor dem Schwimmen wählbar: direkt in der App über die 2 Tasten; zusätzlich
+  App-Einstellungen für Garmin Connect/Garmin Express hinterlegt (Anzeige bei Sideload auf
+  der echten Uhr prüfen)
 - Action-/Aktivitätsaufzeichnung über die native Schwimm-Aufzeichnung
 
 ## Pakete in `bin/`
@@ -39,20 +41,28 @@ Im Wasser ist der Touchscreen deaktiviert – die Bedienung erfolgt ausschließl
 
 - **Startbildschirm:** zeigt Titel und `START`.
   - **Obere Taste:** Schwimmen starten (Aufzeichnung startet automatisch).
-  - **Untere Taste:** Einstellungsseiten öffnen (auf der Startseite beendet ein erneutes
-    Drücken ohne vorherige Einstellungsseite die App über die Standard-Rückkehr).
+  - **Untere Taste:** Einstellungsseiten öffnen (Seite 1/7).
 - **Einstellungsseiten (1/7 bis 7/7):** eine Einstellung pro Seite.
   - **Obere Taste:** Wert ändern (durch die erlaubten Werte durchschalten; wird sofort
-    gespeichert und bleibt mit Garmin Connect synchron).
-  - **Untere Taste:** nächste Einstellungsseite (nach Seite 7 zurück zum Startbildschirm).
+    lokal auf der Uhr gespeichert).
+  - **Untere Taste:** nächste Einstellungsseite (nach Seite 7/7 folgt die Seite „Fertig").
+- **Seite „Fertig":**
+  - **Obere Taste:** zurück zum Startbildschirm.
+  - **Untere Taste:** App beenden.
 - **Schwimmbildschirm:**
   - **Untere Taste:** Aufzeichnung stoppen & speichern, zurück zum Startbildschirm.
 
 ## Einstellungen
 
-Alle Werte sind sowohl über das Uhrmenü (vor dem Start) als auch über die
-App-Einstellungen in **Garmin Connect / Garmin Express** konfigurierbar. Änderungen aus
-Garmin Connect werden beim nächsten Start der App bzw. des Schwimmens übernommen.
+Die Werte lassen sich vor dem Schwimmen direkt auf der Uhr über das 2-Tasten-Menü setzen.
+Zusätzlich sind App-Einstellungen (Properties + Settings) für **Garmin Connect / Garmin
+Express** hinterlegt; ob diese bei einer per USB sideloaded `.prg` dort angezeigt werden,
+sollte auf der echten Uhr geprüft werden (kann von der Installationsart abhängen).
+
+Änderungen im Uhrmenü werden **lokal auf der Uhr** in den App-Properties gespeichert.
+In Garmin Connect/Garmin Express geänderte Einstellungen werden beim nächsten Start der
+App bzw. des Schwimmens übernommen und können lokale Werte beim nächsten Abgleich
+überschreiben.
 
 | Einstellung | Schlüssel | Standard | Erlaubte Werte (Uhr-Menü) |
 | --- | --- | --- | --- |

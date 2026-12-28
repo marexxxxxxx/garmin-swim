@@ -12,7 +12,8 @@ class SwimSetupView extends WatchUi.View {
     private static const PAGE_HR_HYSTERESIS = 5;
     private static const PAGE_LEAD = 6;
     private static const PAGE_VIBRATION = 7;
-    private static const PAGE_COUNT = 8;
+    private static const PAGE_DONE = 8;
+    private static const PAGE_COUNT = 9;
 
     private var _page as Number;
 
@@ -25,8 +26,16 @@ class SwimSetupView extends WatchUi.View {
         return _page;
     }
 
+    public function isDonePage() as Boolean {
+        return _page == PAGE_DONE;
+    }
+
     public function nextPage() as Void {
         _page = (_page + 1) % PAGE_COUNT;
+    }
+
+    public function goToStart() as Void {
+        _page = PAGE_START;
     }
 
     //! Cycle the current setting to the next allowed value and persist it.
@@ -208,7 +217,17 @@ class SwimSetupView extends WatchUi.View {
             return;
         }
 
-        var totalSettings = PAGE_COUNT - 1;
+        if (_page == PAGE_DONE) {
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX, (height * 8) / 100, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.SetupTopBack) as String, center);
+            dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX, (height * 50) / 100, Graphics.FONT_LARGE, WatchUi.loadResource(Rez.Strings.SetupDone) as String, center);
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX, (height * 92) / 100, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.SetupBottomExit) as String, center);
+            return;
+        }
+
+        var totalSettings = PAGE_DONE - 1;
         var header = (WatchUi.loadResource(Rez.Strings.SettingPageLabel) as String) + " " + _page.toString() + "/" + totalSettings.toString();
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);

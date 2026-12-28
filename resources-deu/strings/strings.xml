@@ -28,6 +28,11 @@
     <string id="SetupBottomSettings">unten: Einstellungen</string>
     <string id="SetupTopChange">oben: ändern</string>
     <string id="SetupBottomNext">unten: weiter</string>
+    <string id="SetupDone">FERTIG</string>
+    <string id="SetupTopBack">oben: zurück</string>
+    <string id="SetupBottomExit">unten: beenden</string>
+    <string id="LapLabel">BAHN</string>
+    <string id="HeartRateLabel">PULS</string>
     <string id="SettingPageLabel">Einstellung</string>
     <string id="SettingPool">Beckenlänge</string>
     <string id="SettingTargetDistance">Ziel-Strecke</string>

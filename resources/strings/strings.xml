@@ -28,6 +28,11 @@
     <string id="SetupBottomSettings">bottom: settings</string>
     <string id="SetupTopChange">top: change</string>
     <string id="SetupBottomNext">bottom: next</string>
+    <string id="SetupDone">DONE</string>
+    <string id="SetupTopBack">top: back</string>
+    <string id="SetupBottomExit">bottom: exit</string>
+    <string id="LapLabel">LAP</string>
+    <string id="HeartRateLabel">PULSE</string>
     <string id="SettingPageLabel">Setting</string>
     <string id="SettingPool">Pool length</string>
     <string id="SettingTargetDistance">Target distance</string>

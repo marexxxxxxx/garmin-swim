@@ -100,7 +100,7 @@ class SwimView extends WatchUi.View {
 
         // Lap number
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, (height * 6) / 100, Graphics.FONT_SMALL, "BAHN", center);
+        dc.drawText(centerX, (height * 6) / 100, Graphics.FONT_SMALL, WatchUi.loadResource(Rez.Strings.LapLabel) as String, center);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, (height * 22) / 100, Graphics.FONT_NUMBER_HOT, _metrics.getCurrentLength().toString(), center);
 
@@ -116,7 +116,7 @@ class SwimView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, (height * 80) / 100, Graphics.FONT_LARGE, formatHeartRate(), center);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, (height * 94) / 100, Graphics.FONT_SMALL, "PULS", center);
+        dc.drawText(centerX, (height * 94) / 100, Graphics.FONT_SMALL, WatchUi.loadResource(Rez.Strings.HeartRateLabel) as String, center);
     }
 
     private function updatePredictor() as Void {
@@ -148,37 +148,37 @@ class SwimView extends WatchUi.View {
         }
     }
 
-    private function sendVibration(profiles as Array<Attention.VibeProfile>) as Void {
+    private function vibrate() as Void {
         if (Toybox has :Attention) {
             if (Attention has :vibrate) {
+                var profiles = [new Attention.VibeProfile(60, 200)] as Array<Attention.VibeProfile>;
+                if (_vibrationPattern == 1) {
+                    profiles = [
+                        new Attention.VibeProfile(60, 150),
+                        new Attention.VibeProfile(0, 100),
+                        new Attention.VibeProfile(60, 150)
+                    ] as Array<Attention.VibeProfile>;
+                } else if (_vibrationPattern == 2) {
+                    profiles = [new Attention.VibeProfile(60, 500)] as Array<Attention.VibeProfile>;
+                }
                 Attention.vibrate(profiles);
             }
         }
     }
 
-    private function vibrate() as Void {
-        var profiles = [new Attention.VibeProfile(60, 200)] as Array<Attention.VibeProfile>;
-        if (_vibrationPattern == 1) {
-            profiles = [
-                new Attention.VibeProfile(60, 150),
-                new Attention.VibeProfile(0, 100),
-                new Attention.VibeProfile(60, 150)
-            ] as Array<Attention.VibeProfile>;
-        } else if (_vibrationPattern == 2) {
-            profiles = [new Attention.VibeProfile(60, 500)] as Array<Attention.VibeProfile>;
-        }
-        sendVibration(profiles);
-    }
-
     private function vibrateHr() as Void {
-        var profiles = [
-            new Attention.VibeProfile(70, 150),
-            new Attention.VibeProfile(0, 100),
-            new Attention.VibeProfile(70, 150),
-            new Attention.VibeProfile(0, 100),
-            new Attention.VibeProfile(70, 150)
-        ] as Array<Attention.VibeProfile>;
-        sendVibration(profiles);
+        if (Toybox has :Attention) {
+            if (Attention has :vibrate) {
+                var profiles = [
+                    new Attention.VibeProfile(70, 150),
+                    new Attention.VibeProfile(0, 100),
+                    new Attention.VibeProfile(70, 150),
+                    new Attention.VibeProfile(0, 100),
+                    new Attention.VibeProfile(70, 150)
+                ] as Array<Attention.VibeProfile>;
+                Attention.vibrate(profiles);
+            }
+        }
     }
 
     private function formatTime(totalSeconds as Float) as String {

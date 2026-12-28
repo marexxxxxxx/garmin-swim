@@ -17,10 +17,15 @@ class SwimSetupDelegate extends WatchUi.BehaviorDelegate {
         _view = view;
     }
 
-    //! Top button: start the swim on the start page, otherwise cycle the current setting.
+    //! Top button: start the swim on page 0, back to start on the done page, otherwise cycle the current setting.
     public function onSelect() as Boolean {
         if (_view.getPage() == 0) {
             WatchUi.pushView(new SwimView(), new SwimDelegate(), WatchUi.SLIDE_LEFT);
+            return true;
+        }
+        if (_view.isDonePage()) {
+            _view.goToStart();
+            WatchUi.requestUpdate();
             return true;
         }
         _view.cycleSetting();
@@ -28,9 +33,9 @@ class SwimSetupDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    //! Bottom button: on the start page allow the default exit, otherwise go to the next setting page.
+    //! Bottom button: open/advance the settings pages, allow the default exit only on the done page.
     public function onBack() as Boolean {
-        if (_view.getPage() == 0) {
+        if (_view.isDonePage()) {
             return false;
         }
         _view.nextPage();
