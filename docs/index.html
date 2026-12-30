@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <title>Schwimm-App für die Venu 4 – interaktive Vorschau</title>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <span class="brand">Schwimm-App</span>
+      <div class="lang-switch">
+        <button type="button" data-testid="lang-de" aria-pressed="true">DE</button>
+        <button type="button" data-testid="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title" data-i18n="heroTitle">Schwimm-App für die Venu 4</h1>
+        <p class="hero__sub" data-i18n="heroSub">Bahn, Zeit, Restziel und Puls auf einen Blick – bedient mit zwei Tasten, ohne Touchscreen. Probiere die Uhr direkt hier aus.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://github.com/marexxxxxxx/garmin-swim/releases/latest" data-i18n="ctaPrimary">Release herunterladen</a>
+          <a class="btn btn--quiet" href="https://github.com/marexxxxxxx/garmin-swim" data-i18n="ctaSecondary">Quellcode auf GitHub</a>
+        </div>
+      </div>
+
+      <div class="stage" data-testid="watch-stage">
+        <div class="stage__rail">
+          <div class="stage__device">
+            <div class="device-toggle" role="group" aria-label="Uhrgröße" data-i18n-aria="deviceLabel">
+              <span class="device-toggle__label" data-i18n="deviceLabel">Uhrgröße</span>
+              <div class="device-toggle__buttons">
+                <button type="button" data-testid="device-45" aria-pressed="true" aria-label="45 mm – Venu 4, 45 mm, 454 × 454 px">45 mm</button>
+                <button type="button" data-testid="device-41" aria-pressed="false" aria-label="41 mm · 4S – Venu 4, 41 mm (4S), 390 × 390 px">41 mm · 4S</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__info">
+            <button type="button" class="btn btn--quiet reopen" data-testid="reopen" hidden data-i18n="reopen">Erneut öffnen</button>
+            <div class="watch-caption" data-testid="watch-caption" role="status" aria-live="polite" aria-atomic="true">
+              <p class="watch-caption__title">Startseite</p>
+              <p class="watch-caption__actions">Obere Taste: Schwimmen starten · Untere Taste: Einstellungen öffnen</p>
+            </div>
+            <p class="stage__hint" data-i18n="keyboardHint">Tastatur: Uhr oder Seitentaste fokussieren, dann ↑ oben, ↓ oder Esc unten, Enter für die fokussierte Taste.</p>
+            <p class="stage__note" data-i18n="previewNote">Interaktive Vorschau – Schriften und Darstellung sind angenähert, die echte Uhr kann abweichen.</p>
+          </div>
+        </div>
+
+        <div class="stage__watch">
+          <div class="watch" data-testid="watch" tabindex="-1" data-device="45" data-screen="start">
+            <div class="watch__case">
+              <div class="watch__face">
+                <span class="face-item face-hint c-gray" style="top:8%" data-testid="w-hint-top">oben: Start</span>
+                <span class="face-item face-medium c-white" style="top:28%" data-testid="w-app-name">Schwimm-App</span>
+                <span class="face-item face-large c-green" style="top:54%" data-testid="w-start">START</span>
+                <span class="face-item face-hint c-gray" style="top:92%" data-testid="w-hint-bottom">unten: Einstellungen</span>
+              </div>
+              <button class="watch-btn watch-btn--top" type="button" data-testid="btn-top" aria-label="Obere Taste: Schwimmen starten" title="Obere Taste: Schwimmen starten"><span class="watch-btn__pill" aria-hidden="true"></span></button>
+              <button class="watch-btn watch-btn--bottom" type="button" data-testid="btn-bottom" aria-label="Untere Taste: Einstellungen öffnen" title="Untere Taste: Einstellungen öffnen"><span class="watch-btn__pill" aria-hidden="true"></span></button>
+            </div>
+            <div class="watch__vibe-row"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section__head">
+        <h2 id="how-title" data-i18n="howTitle">So funktioniert die Bedienung</h2>
+        <p class="section__intro" data-i18n="howIntro">Im Wasser ist der Touchscreen aus – alles läuft über die obere und untere Taste an der rechten Gehäuseseite.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3 data-i18n="howTopTitle">Obere Taste</h3>
+          <p class="card__text" data-i18n="howTopText">Startet das Schwimmen, wechselt Einstellungswerte und führt zurück zum Start.</p>
+          <div class="keys">
+            <kbd>↑</kbd>
+            <kbd>Enter</kbd>
+          </div>
+        </article>
+        <article class="card">
+          <h3 data-i18n="howBottomTitle">Untere Taste</h3>
+          <p class="card__text" data-i18n="howBottomText">Öffnet die Einstellungen, blättert weiter, beendet die App und stoppt das Schwimmen.</p>
+          <div class="keys">
+            <kbd>↓</kbd>
+            <kbd>Esc</kbd>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="screens-title">
+      <div class="section__head">
+        <h2 id="screens-title" data-i18n="screensTitle">Bildschirme</h2>
+        <p class="section__intro" data-i18n="screensIntro">Vier Ansichten, direkt anwählbar. Die Uhr springt an die passende Stelle.</p>
+      </div>
+      <div class="jump-grid">
+        <button type="button" class="jump-card" data-jump="start">
+          <span class="jump-card__title" data-i18n="jumpStartTitle">Start</span>
+          <span class="jump-card__desc" data-i18n="jumpStartDesc">Titel, START und beide Tastenhinweise.</span>
+        </button>
+        <button type="button" class="jump-card" data-jump="settings">
+          <span class="jump-card__title" data-i18n="jumpSettingsTitle">Einstellungen</span>
+          <span class="jump-card__desc" data-i18n="jumpSettingsDesc">Sieben Seiten, eine Einstellung pro Seite.</span>
+        </button>
+        <button type="button" class="jump-card" data-jump="done">
+          <span class="jump-card__title" data-i18n="jumpDoneTitle">Fertig</span>
+          <span class="jump-card__desc" data-i18n="jumpDoneDesc">Nach Seite 7/7: zurück oder App beenden.</span>
+        </button>
+        <button type="button" class="jump-card" data-jump="swim">
+          <span class="jump-card__title" data-i18n="jumpSwimTitle">Schwimmen</span>
+          <span class="jump-card__desc" data-i18n="jumpSwimDesc">Bahn, Zeit, Restziel und Puls mit simulierten Werten.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="details-title">
+      <div class="section__head">
+        <h2 id="details-title" data-i18n="detailsTitle">Design-Details</h2>
+      </div>
+      <div class="details-grid">
+        <article class="card">
+          <h3 data-i18n="coloursTitle">Farben</h3>
+          <ul class="swatches">
+            <li class="swatch">
+              <span class="swatch__chip swatch__chip--white" aria-hidden="true"></span>
+              <span class="swatch__meta">
+                <span class="swatch__name"><span data-i18n="swatchWhiteName">Weiß</span> <span class="swatch__hex">#ffffff</span></span>
+                <span class="swatch__role" data-i18n="swatchWhiteRole">Titel, Bahnnummer</span>
+              </span>
+            </li>
+            <li class="swatch">
+              <span class="swatch__chip swatch__chip--gray" aria-hidden="true"></span>
+              <span class="swatch__meta">
+                <span class="swatch__name"><span data-i18n="swatchGrayName">Hellgrau</span> <span class="swatch__hex">#b3b3b3</span></span>
+                <span class="swatch__role" data-i18n="swatchGrayRole">Hinweise, BAHN, PULS</span>
+              </span>
+            </li>
+            <li class="swatch">
+              <span class="swatch__chip swatch__chip--yellow" aria-hidden="true"></span>
+              <span class="swatch__meta">
+                <span class="swatch__name"><span data-i18n="swatchYellowName">Gelb</span> <span class="swatch__hex">#ffd60a</span></span>
+                <span class="swatch__role" data-i18n="swatchYellowRole">Zeit, Einstellungswert</span>
+              </span>
+            </li>
+            <li class="swatch">
+              <span class="swatch__chip swatch__chip--green" aria-hidden="true"></span>
+              <span class="swatch__meta">
+                <span class="swatch__name"><span data-i18n="swatchGreenName">Grün</span> <span class="swatch__hex">#3ddc68</span></span>
+                <span class="swatch__role" data-i18n="swatchGreenRole">START, FERTIG, Restziel</span>
+              </span>
+            </li>
+            <li class="swatch">
+              <span class="swatch__chip swatch__chip--orange" aria-hidden="true"></span>
+              <span class="swatch__meta">
+                <span class="swatch__name"><span data-i18n="swatchOrangeName">Orange</span> <span class="swatch__hex">#ff9f0a</span></span>
+                <span class="swatch__role" data-i18n="swatchOrangeRole">Puls</span>
+              </span>
+            </li>
+          </ul>
+          <p class="card__text card__text--small" data-i18n="coloursNote">Reines Schwarz spart auf AMOLED Strom; jede Farbe hat genau eine Aufgabe.</p>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="typeTitle">Schrift</h3>
+          <div class="specimen">
+            <div class="specimen__row">
+              <span class="specimen__meta" data-i18n="typeHintMeta">Hinweis · 4.6 % · 500</span>
+              <span class="specimen__sample specimen__sample--hint" aria-hidden="true" data-i18n="specimenHint">oben: Start</span>
+            </div>
+            <div class="specimen__row">
+              <span class="specimen__meta" data-i18n="typeLabelMeta">Beschriftung · 5.5 % · 600</span>
+              <span class="specimen__sample specimen__sample--label" aria-hidden="true" data-i18n="specimenLabel">Einstellung 1/7</span>
+            </div>
+            <div class="specimen__row">
+              <span class="specimen__meta" data-i18n="typeMediumMeta">Mittel · 8 % · 600</span>
+              <span class="specimen__sample specimen__sample--medium" aria-hidden="true" data-i18n="specimenMedium">Schwimm-App</span>
+            </div>
+            <div class="specimen__row">
+              <span class="specimen__meta" data-i18n="typeLargeMeta">Groß · 11.5 % · 700</span>
+              <span class="specimen__sample specimen__sample--large" aria-hidden="true" data-i18n="specimenLarge">START</span>
+            </div>
+            <div class="specimen__row">
+              <span class="specimen__meta" data-i18n="typeLapMeta">Bahnnummer · 26 % · 700</span>
+              <span class="specimen__sample specimen__sample--lap" aria-hidden="true" data-i18n="specimenLap">999</span>
+            </div>
+          </div>
+          <p class="card__text card__text--small" data-i18n="typeNote">Schriften und Darstellung sind angenähert.</p>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="gridTitle">Raster</h3>
+          <p class="card__text" data-i18n="gridNote">Alle Texte sind horizontal zentriert; ihre Mitte sitzt auf der angegebenen Höhe in Prozent der Displayhöhe.</p>
+          <table class="grid-table">
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="gridStart">Start</th>
+                <td>8/28/54/92</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="gridSettings">Einstellungen</th>
+                <td>8/22/38/58/92</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="gridDone">Fertig</th>
+                <td>8/50/92</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="gridSwim">Schwimmen</th>
+                <td>6/22/46/63/80/94</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="devicesTitle">Geräte</h3>
+          <ul class="device-list">
+            <li class="device-row">
+              <span class="device-row__name">Venu 4 45 mm</span>
+              <span class="device-row__px">454 × 454 px</span>
+            </li>
+            <li class="device-row">
+              <span class="device-row__name">Venu 4 41 mm (4S)</span>
+              <span class="device-row__px">390 × 390 px</span>
+            </li>
+          </ul>
+          <p class="card__text card__text--small" data-i18n="devicesNote">Gleiches Prozentraster auf beiden; die Vorschau skaliert die Fläche 1 : 0,90.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <div class="section__head">
+        <h2 id="features-title" data-i18n="featuresTitle">Features &amp; Grenzen</h2>
+      </div>
+      <dl class="feature-list">
+        <div class="feature">
+          <dt data-i18n="feat1t">Vorhersage-Vibration</dt>
+          <dd data-i18n="feat1d">Vibriert kurz vor dem erwarteten Anschlag; Vorlauf und Muster sind einstellbar.</dd>
+        </div>
+        <div class="feature">
+          <dt data-i18n="feat2t">Puls-Alarm mit Hysterese</dt>
+          <dd data-i18n="feat2d">Vibriert einmal über der Schwelle statt dauerhaft; die Hysterese verhindert Flattern.</dd>
+        </div>
+        <div class="feature">
+          <dt data-i18n="feat3t">Einstellungen an der Uhr</dt>
+          <dd data-i18n="feat3d">Sieben Werte, direkt an der Uhr geändert und lokal gespeichert.</dd>
+        </div>
+        <div class="feature">
+          <dt data-i18n="feat4t">20 Unit-Tests</dt>
+          <dd data-i18n="feat4d">10 für die Vorhersage, 10 für den Puls-Alarm.</dd>
+        </div>
+        <div class="feature">
+          <dt data-i18n="feat5t">Wasser-Test offen</dt>
+          <dd data-i18n="feat5d">Der Test auf der echten Venu 4 im Wasser steht noch aus.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-links">
+        <a href="https://github.com/marexxxxxxx/garmin-swim" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/marexxxxxxx/garmin-swim/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+      <p data-i18n="footerDisclaimer">Inoffizielles Hobby- und PoC-Projekt, kein Produkt von Garmin. Garmin, Venu und Connect IQ sind Marken von Garmin Ltd. bzw. seinen Tochtergesellschaften.</p>
+      <p data-i18n="footerPreview">Interaktive Design-Vorschau: Schriften und Darstellung sind angenähert, die echte Uhr kann abweichen.</p>
+    </div>
+  </footer>
+</body>
+</html>
