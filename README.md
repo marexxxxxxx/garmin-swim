@@ -9,6 +9,20 @@ Während des Trainings zeigt sie die aktuelle **Bahn**, die **verstrichene Zeit*
 > Verantwortung. Garmin, Venu und Connect IQ sind Marken von Garmin Ltd. bzw. seinen
 > Tochtergesellschaften.
 
+## Website: Uhrendesign online ansehen
+
+**Live-Vorschau:** https://marexxxxxxx.github.io/garmin-swim/
+
+Die interaktive Website zeigt das Uhrendesign in beiden Venu-4-Größen (45 mm und 41 mm/4S),
+auf Deutsch und Englisch, mit funktionierender 2-Tasten-Bedienung zum Durchklicken aller
+Bildschirme (Start, Einstellungen, Fertig, Schwimmen). Der Quellcode der Seite liegt in
+`docs/` (`index.html`, `styles.css`, `app.js`); lokal starten mit:
+
+```bash
+python3 -m http.server 8000 --directory docs
+# dann http://localhost:8000/ öffnen
+```
+
 ## Features
 
 - Bahn-Nummer, verstrichene Zeit, verbleibende Strecke/Zeit und Puls auf einen Blick
@@ -174,6 +188,7 @@ Weiterschalten auf den nächsten größeren erlaubten Wert gesetzt (bzw. auf den
 | `resources/properties.xml` | Properties, Defaults und Garmin-Connect-Settings |
 | `resources/strings/`, `resources-deu/strings/` | Texte (Englisch/Deutsch) |
 | `docs/superpowers/` | Design-Spec und Umsetzungsplan |
+| `docs/index.html`, `docs/styles.css`, `docs/app.js` | Interaktive Design-Website (GitHub Pages) |
 
 ### Unit-Tests
 
