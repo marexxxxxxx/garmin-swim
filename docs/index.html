@@ -12,7 +12,7 @@
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <span class="brand">Schwimm-App</span>
+      <span class="brand" data-i18n="brand">Schwimm-App</span>
       <div class="lang-switch">
         <button type="button" data-testid="lang-de" aria-pressed="true">DE</button>
         <button type="button" data-testid="lang-en" aria-pressed="false">EN</button>
@@ -44,11 +44,11 @@
           </div>
 
           <div class="stage__info">
-            <button type="button" class="btn btn--quiet reopen" data-testid="reopen" hidden data-i18n="reopen">Erneut öffnen</button>
             <div class="watch-caption" data-testid="watch-caption" role="status" aria-live="polite" aria-atomic="true">
               <p class="watch-caption__title">Startseite</p>
               <p class="watch-caption__actions">Obere Taste: Schwimmen starten · Untere Taste: Einstellungen öffnen</p>
             </div>
+            <span class="sr-only" data-testid="settings-announce" role="status" aria-live="polite" aria-atomic="true"></span>
             <p class="stage__hint" data-i18n="keyboardHint">Tastatur: Uhr oder Seitentaste fokussieren, dann ↑ oben, ↓ oder Esc unten, Enter für die fokussierte Taste.</p>
             <p class="stage__note" data-i18n="previewNote">Interaktive Vorschau – Schriften und Darstellung sind angenähert, die echte Uhr kann abweichen.</p>
           </div>
@@ -68,6 +68,7 @@
             </div>
             <div class="watch__vibe-row"></div>
           </div>
+          <button type="button" class="btn btn--quiet reopen" data-testid="reopen" hidden data-i18n="reopen">Erneut öffnen</button>
         </div>
       </div>
     </section>

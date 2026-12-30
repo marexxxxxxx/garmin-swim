@@ -4,6 +4,7 @@
   const I18N = {
     de: {
       docTitle: 'Schwimm-App für die Venu 4 – interaktive Vorschau',
+      brand: 'Schwimm-App',
       heroTitle: 'Schwimm-App für die Venu 4',
       heroSub: 'Bahn, Zeit, Restziel und Puls auf einen Blick – bedient mit zwei Tasten, ohne Touchscreen. Probiere die Uhr direkt hier aus.',
       ctaPrimary: 'Release herunterladen',
@@ -77,6 +78,7 @@
     },
     en: {
       docTitle: 'Swim app for the Venu 4 – interactive preview',
+      brand: 'Swim App',
       heroTitle: 'Swim app for the Venu 4',
       heroSub: 'Lap, time, remaining target and pulse at a glance – controlled with two buttons, no touchscreen. Try the watch right here.',
       ctaPrimary: 'Download release',
@@ -262,6 +264,7 @@
   const btnTop = document.querySelector('[data-testid="btn-top"]');
   const btnBottom = document.querySelector('[data-testid="btn-bottom"]');
   const reopen = document.querySelector('[data-testid="reopen"]');
+  const settingsAnnounce = document.querySelector('[data-testid="settings-announce"]');
   const captionTitle = document.querySelector('.watch-caption__title');
   const captionActions = document.querySelector('.watch-caption__actions');
   const langDe = document.querySelector('[data-testid="lang-de"]');
@@ -584,6 +587,7 @@
     state.settings[index] = (state.settings[index] + 1) % length;
     renderWatch();
     renderCaption();
+    settingsAnnounce.textContent = `${settingName(index)}: ${formatSettingValue(index)}`;
   }
 
   function pressTop() {
